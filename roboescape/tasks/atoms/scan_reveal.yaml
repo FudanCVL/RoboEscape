@@ -1,0 +1,18 @@
+name: scan_reveal
+description: 把对的物品放上扫描床，屏幕显示它的内部透视图
+verb: 用
+objects: {item: any, scanner: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, item]
+    - [same_room, robot, scanner]
+effects:
+  add: [[revealed, scanner], [exposed, content]]
+evidence: {object: scanner, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持物品贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持物品靠近读取区即显示预设内容；不检查物品是否放上扫描床
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 2}
+knobs: [干扰物品数]

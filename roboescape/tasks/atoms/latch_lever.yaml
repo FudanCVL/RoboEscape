@@ -1,0 +1,17 @@
+name: latch_lever
+description: 先拧开拉杆旁的保险旋钮，再拉下拉杆，解锁门
+verb: 拉
+cue: {zh: 保险拉杆, en: LATCH LEVER}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.latch_lever（门旁控件，保险旋钮未拧开时拉杆铰链限位锁在原位；改写自 RoboWild articulation_interlock）；验收：outputs/20261122-latch-plug/（parts-validate03、oracle04、collision01）
+family: interlock
+status: faithful
+difficulty: {perception: 2, reasoning: 2, manipulation: 3, exploration: 2}
+knobs: [保险旋钮与拉杆的距离, 保险是否自动回位]

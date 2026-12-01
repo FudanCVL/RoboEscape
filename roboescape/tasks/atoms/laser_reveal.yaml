@@ -1,0 +1,14 @@
+name: laser_reveal
+description: 转动 1–2 面镜子把激光打到靶上，命中后靶面显字
+verb: 转
+objects: {mirror: fixture}
+params: [content]
+pre: [same_room, robot, mirror]
+effects:
+  add: [[revealed, mirror], [exposed, content]]
+evidence: {object: mirror, content: content}
+physical: roboescape.mechanisms.parts.laser_mirror（独立光源、可转镜面和有限靶面；按实时法线反射并检查遮挡后显字）；触发见 bridge.py 触发表
+family: laser_mirror
+status: faithful
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [镜子数, 靶大小]

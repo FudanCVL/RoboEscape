@@ -1,0 +1,18 @@
+name: winch_door
+description: 摇绞盘升起卷帘门，或转水密门手轮多圈收回锁楔
+verb: 摇
+cue: {zh: 绞盘, en: WINCH}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.crank（门旁摇柄控件，三圈）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: crank
+status: proxy
+claim: 手轮累计转够圈数即释放铰链门；没有卷帘升降
+difficulty: {perception: 1, reasoning: 1, manipulation: 2, exploration: 1}
+knobs: [圈数, 是否要配重]

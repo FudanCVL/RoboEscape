@@ -1,0 +1,18 @@
+name: pour_reveal
+description: 持水壶在水敏板上方倾倒并保持，板面逐渐显字
+verb: 用
+objects: {can: can, panel: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, can]
+    - [same_room, robot, panel]
+effects:
+  add: [[revealed, panel], [exposed, content]]
+evidence: {object: panel, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持水壶贴近读卡区；触发见 bridge.py 触发表
+family: presented
+status: proxy
+claim: 手持水壶靠近读取区即显示预设内容；不检查倾倒姿态与出液量
+difficulty: {perception: 1, reasoning: 1, manipulation: 3, exploration: 2}
+knobs: [需保持时长, 干扰板数]

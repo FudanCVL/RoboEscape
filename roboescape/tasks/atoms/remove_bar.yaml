@@ -1,0 +1,18 @@
+name: remove_bar
+description: 抬起并挪开挡住门的横梁或斜撑，门才能推开
+verb: 抬
+cue: {zh: 抬起横梁, en: LIFT BAR}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.bar（横在门洞前的配重横梁，一端铰接，抬起另一端转过 60° 门解锁；门须在其房间远墙且控件在门旁）；触发见 bridge.py 触发表
+family: lever
+status: proxy
+claim: 绕轴抬起门上的横梁即可推门；横梁不能整根取下
+difficulty: {perception: 1, reasoning: 1, manipulation: 2, exploration: 1}
+knobs: [横梁质量与长度]

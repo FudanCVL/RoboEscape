@@ -1,0 +1,18 @@
+name: powered_lift
+description: 设备通电后升降台升起，露出台上物品
+verb: 开
+objects: {lift: container, device: fixture}
+pre:
+  all:
+    - [same_room, robot, lift]
+    - [closed, lift]
+    - [powered, device]
+effects:
+  add: [[open, lift]]
+  delete: [[closed, lift]]
+physical: roboescape.mechanisms.被释放的 parts.hinged 柜（设备通电后打开）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: powered
+status: proxy
+claim: 设备通电后释放铰链柜门；不是升降台
+difficulty: {perception: 1, reasoning: 1, manipulation: 1, exploration: 1}
+knobs: [—]

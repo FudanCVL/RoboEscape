@@ -1,0 +1,16 @@
+name: wedge_door
+description: 开门后把楔块塞到门下，自闭门才保持开启
+verb: 用
+cue: {zh: 楔块, en: WEDGE}   # what a lockable it opens shows under a type or marked hint
+objects: {wedge: wedge, door: lockable}
+pre:
+  all:
+    - [holding, robot, wedge]
+    - [same_room, robot, door]
+    - [locked, door]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door], [holding, robot, wedge]]
+unsupported: 须顶住自闭门的同时把楔块塞进门下缝隙，单臂做不到，门下缝隙也低于手臂下探范围
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [楔块是否在附近]

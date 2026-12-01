@@ -1,0 +1,15 @@
+name: remove_item
+description: 从插槽里拔出已装好的物品（例如唯一的电池要轮流给几台机器用），插槽随之断开
+verb: 取出
+objects: {item: any, slot: slot}
+pre:
+  all:
+    - [same_room, robot, slot]
+    - [at, item, slot]
+effects:
+  add: [[holding, robot, item]]
+  delete: [[at, item, slot], [filled, slot]]
+physical: roboescape.mechanisms.parts.socket（开局已装物品的浅杯插槽）+ oracle 俯抓取出放入车载篮；生成器让同类物品可开局装在另一插槽中；效果由物理观测
+family: slot
+status: faithful
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}

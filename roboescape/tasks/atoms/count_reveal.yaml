@@ -1,0 +1,15 @@
+name: count_reveal
+description: 反复摇柄或按压，数出逐个出现的物件或闪灯次数
+verb: 摇
+objects: {counter: fixture}
+params: [content]
+pre: [same_room, robot, counter]
+effects:
+  add: [[revealed, counter], [exposed, content]]
+evidence: {object: counter, content: content}
+physical: roboescape.mechanisms.parts.counter（按钮 + 暗屏，按下亮出计数）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: button
+status: proxy
+claim: 按下按钮后显示预设数值；数值不从可见物件或事件计数得出
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [数量范围, 是否有干扰件]

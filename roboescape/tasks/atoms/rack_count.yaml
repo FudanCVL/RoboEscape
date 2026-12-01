@@ -1,0 +1,18 @@
+name: rack_count
+description: 转动四面货架逐面数出指定类别物品的数量
+verb: 转
+objects: {rack: fixture}
+params: [hint, content]
+pre:
+  all:
+    - [same_room, robot, rack]
+    - [exposed, hint]
+effects:
+  add: [[revealed, rack], [exposed, content]]
+evidence: {object: rack, content: content}
+physical: roboescape.mechanisms.parts.dial（货架转筒，转 80° 挡板移开显示计数）；触发见 bridge.py 触发表
+family: dial
+status: proxy
+claim: 货架转过阈值后显示预设数量；不要求数实物
+difficulty: {perception: 3, reasoning: 2, manipulation: 1, exploration: 1}
+knobs: [物品数, 干扰类别数]

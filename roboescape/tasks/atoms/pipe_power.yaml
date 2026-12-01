@@ -1,0 +1,13 @@
+name: pipe_power
+description: 旋转管道接头使气源连到目标设备
+verb: 转
+objects: {manifold: fixture, device: fixture}
+pre: [same_room, robot, manifold]
+effects:
+  add: [[powered, device]]
+physical: roboescape.mechanisms.parts.dial（管道阀门，转 80° 接通设备）；触发见 bridge.py 触发表
+family: dial
+status: proxy
+claim: 单个接头转过阈值即接通；不判断管路连通
+difficulty: {perception: 2, reasoning: 3, manipulation: 2, exploration: 1}
+knobs: [网格大小]

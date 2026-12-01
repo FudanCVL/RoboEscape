@@ -1,0 +1,14 @@
+name: drawer_open
+description: 拉开关着、没上锁的抽屉或柜门
+verb: 拉开
+objects: {box: container}
+pre:
+  all:
+    - [same_room, robot, box]
+    - [closed, box]
+effects:
+  add: [[open, box]]
+  delete: [[closed, box]]
+physical: roboescape.mechanisms.parts.drawer  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: drawer
+status: faithful

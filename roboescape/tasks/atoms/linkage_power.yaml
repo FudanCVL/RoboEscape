@@ -1,0 +1,13 @@
+name: linkage_power
+description: 把连杆两端分别套上曲柄销和滑块销，机构接通
+verb: 用
+objects: {rod: rod, device: fixture}
+pre:
+  all:
+    - [holding, robot, rod]
+    - [same_room, robot, device]
+effects:
+  add: [[powered, device]]
+unsupported: 连杆两端须分别套上两根销，单臂持杆一次只能对准一端，双销同时对位做不到
+difficulty: {perception: 1, reasoning: 2, manipulation: 3, exploration: 1}
+knobs: [销径间隙]

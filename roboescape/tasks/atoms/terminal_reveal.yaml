@@ -1,0 +1,17 @@
+name: terminal_reveal
+description: 通电后的终端屏幕亮起，显示信息
+verb: 看
+objects: {terminal: fixture}
+params: [content]
+pre:
+  all:
+    - [same_room, robot, terminal]
+    - [powered, terminal]
+effects:
+  add: [[revealed, terminal], [exposed, content]]
+evidence: {object: terminal, content: content}
+physical: roboescape.mechanisms.parts.display（通电后屏幕亮起）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: powered
+status: faithful
+difficulty: {perception: 1, reasoning: 1, manipulation: 1, exploration: 1}
+knobs: [屏幕信息量]

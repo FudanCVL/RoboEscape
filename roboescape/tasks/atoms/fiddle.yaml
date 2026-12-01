@@ -1,0 +1,10 @@
+name: fiddle
+description: 摆弄一个装置（收音机、台灯等），把它打开
+verb: 开
+objects: {device: fixture}
+pre: [same_room, robot, device]
+effects:
+  add: [[switched_on, device]]
+physical: roboescape.mechanisms.parts.dial 作旋钮（转 80° 即打开，仅作干扰项）；触发见 bridge.py 触发表
+family: dial
+status: faithful

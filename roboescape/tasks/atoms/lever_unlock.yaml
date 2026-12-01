@@ -1,0 +1,17 @@
+name: lever_unlock
+description: 两个插槽都装好后拉下拉杆，解锁门
+verb: 拉
+cue: {zh: 拉杆, en: LEVER}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable, first: slot, second: slot}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+    - [filled, first]
+    - [filled, second]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.lever + parts.hinged  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: lever
+status: faithful

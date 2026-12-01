@@ -1,0 +1,15 @@
+name: window_clue
+description: 透过格栅高窗看到隔壁房间墙上的符号；人过不去，只能记下来到别处用
+verb: 看
+objects: {window: fixture}
+params: [content]
+pre: [same_room, robot, window]
+effects:
+  add: [[revealed, window], [exposed, content]]
+evidence: {object: window, content: content}
+physical: roboescape.mechanisms.parts.display（常亮）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: readout
+status: proxy
+claim: 进入同一房间即显示；不检查视线与遮挡
+difficulty: {perception: 2, reasoning: 1, manipulation: 1, exploration: 2}
+knobs: [符号大小, 窗口高度]

@@ -1,0 +1,17 @@
+name: powered_window
+description: 观察箱插上电池（或通电）后内部灯亮，透过小窗才看清里面的物体
+verb: 看
+objects: {viewer: fixture, socket: slot}
+params: [content]
+pre:
+  all:
+    - [same_room, robot, viewer]
+    - [filled, socket]
+effects:
+  add: [[revealed, viewer], [exposed, content]]
+evidence: {object: viewer, content: content}
+physical: roboescape.mechanisms.parts.display（插槽装好后屏幕亮起）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: powered
+status: faithful
+difficulty: {perception: 2, reasoning: 2, manipulation: 1, exploration: 2}
+knobs: [箱内物体数量, 干扰物]

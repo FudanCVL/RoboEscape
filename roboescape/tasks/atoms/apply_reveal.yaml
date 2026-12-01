@@ -1,0 +1,18 @@
+name: apply_reveal
+description: 拿工具（热风枪、磁刷、压印柄等）贴近表面一段时间，该区域换材质显出字
+verb: 用
+objects: {tool: tool, surface: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, tool]
+    - [same_room, robot, surface]
+effects:
+  add: [[revealed, surface], [exposed, content]]
+evidence: {object: surface, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持工具贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持工具靠近读取区即显示预设内容；不检查具体的作用方式（加热、刷涂、压印）
+difficulty: {perception: 2, reasoning: 1, manipulation: 2, exploration: 2}
+knobs: [工具种类, 需持续时长, 显字区域大小]

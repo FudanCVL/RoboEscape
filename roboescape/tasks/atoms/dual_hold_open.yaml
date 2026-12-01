@@ -1,0 +1,15 @@
+name: dual_hold_open
+description: 两个相距较远的把手须同时保持；双臂直接做，单臂用压杆横压
+verb: 开
+cue: {zh: 双把手, en: TWO HANDLES}   # what a lockable it opens shows under a type or marked hint
+objects: {target: lockable}
+pre:
+  all:
+    - [same_room, robot, target]
+    - [locked, target]
+effects:
+  add: [[open, target]]
+  delete: [[locked, target]]
+unsupported: 两个相距较远的把手须同时保持，PandaOmron 只有一条手臂
+difficulty: {perception: 1, reasoning: 2, manipulation: 3, exploration: 1}
+knobs: [两点间距, 是否提供压杆]

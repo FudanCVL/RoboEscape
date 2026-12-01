@@ -1,0 +1,18 @@
+name: parallax_reveal
+description: 按线索把底盘停到地面标记处，前后两半图案对齐成字
+verb: 站到
+objects: {mark: fixture}
+params: [hint, content]
+pre:
+  all:
+    - [same_room, robot, mark]
+    - [exposed, hint]
+effects:
+  add: [[revealed, mark], [exposed, content]]
+evidence: {object: mark, content: content}
+physical: roboescape.mechanisms.parts.viewpoint（暗屏 + 墙前地面停车标记，底盘停到标记 20 cm 内屏幕亮出内容）；触发见 bridge.py 触发表
+family: viewpoint
+status: proxy
+claim: 底盘停到地面标记 20 cm 内即亮屏；不由相机视线产生对齐
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [视点容差, 标记是否醒目]

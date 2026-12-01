@@ -1,0 +1,17 @@
+name: unscrew_reveal
+description: 用螺丝刀拆下面板，露出里面的图纸和插槽
+verb: 用
+objects: {tool: tool, panel: slot}
+params: [content]
+pre:
+  all:
+    - [holding, robot, tool]
+    - [same_room, robot, panel]
+    - [closed, panel]
+effects:
+  add: [[open, panel], [revealed, panel], [exposed, content]]
+  delete: [[closed, panel]]
+evidence: {object: panel, content: content}
+physical: 固定背板上的带十字槽螺丝与面板盖相连；螺丝刀尖端必须沿螺丝轴接合，并沿退出方向累计三圈，螺丝退出后面板铰链才释放并打开
+family: screw
+status: faithful

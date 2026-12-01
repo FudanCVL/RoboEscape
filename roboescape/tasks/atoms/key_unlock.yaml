@@ -1,0 +1,16 @@
+name: key_unlock
+description: 在读卡器前刷门卡，打开上锁的门、柜子
+verb: 用
+cue: {zh: 门卡, en: CARD}   # what a lockable it opens shows under a type or marked hint
+objects: {key: key, target: lockable}
+pre:
+  all:
+    - [holding, robot, key]
+    - [same_room, robot, target]
+    - [locked, target]
+effects:
+  add: [[open, target]]
+  delete: [[locked, target]]
+physical: roboescape.mechanisms.parts.hinged 读卡器 + bridge（门卡到读卡器 CARD_REACH 内）
+family: tag
+status: faithful

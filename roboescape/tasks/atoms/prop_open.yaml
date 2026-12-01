@@ -1,0 +1,15 @@
+name: prop_open
+description: 掀开沉重的盖板，把支撑杆卡进支架，松手后盖保持打开
+verb: 用
+objects: {prop: prop, lid: container}
+pre:
+  all:
+    - [holding, robot, prop]
+    - [same_room, robot, lid]
+    - [closed, lid]
+effects:
+  add: [[open, lid]]
+  delete: [[closed, lid], [holding, robot, prop]]
+unsupported: 须托住会自行落下的重盖板，同时把撑杆卡进支架，单臂无法同时完成
+difficulty: {perception: 1, reasoning: 1, manipulation: 3, exploration: 1}
+knobs: [盖板质量, 卡槽容差]

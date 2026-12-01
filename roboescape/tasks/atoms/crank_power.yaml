@@ -1,0 +1,12 @@
+name: crank_power
+description: 插上手柄连摇若干圈，给设备充上应急电
+verb: 摇
+objects: {crank: fixture, device: fixture}
+pre: [same_room, robot, crank]
+effects:
+  add: [[powered, device]]
+physical: roboescape.mechanisms.parts.crank + bridge（累计 3 圈）  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: crank
+status: faithful
+difficulty: {perception: 1, reasoning: 1, manipulation: 3, exploration: 1}
+knobs: [需要圈数]

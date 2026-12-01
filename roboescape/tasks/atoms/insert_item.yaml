@@ -1,0 +1,17 @@
+name: insert_item
+description: 把物品装进对应的插槽或底座（保险丝、手柄等）
+verb: 放入
+objects: {item: any, slot: slot}
+pre:
+  all:
+    - [holding, robot, item]
+    - [same_room, robot, slot]
+    - [accepts, slot, item]
+    - {not: [closed, slot]}
+    - {not: [filled, slot]}   # a socket holds one item
+effects:
+  add: [[at, item, slot], [filled, slot]]
+  delete: [[holding, robot, item]]
+physical: roboescape.mechanisms.parts.socket  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: slot
+status: faithful

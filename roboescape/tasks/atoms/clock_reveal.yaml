@@ -1,0 +1,14 @@
+name: clock_reveal
+description: 墙上一座停走的指针钟，读出它停在的时刻，时与分连写就是三位密码（3:45 → 345）
+verb: 看
+objects: {clock: fixture}
+params: [content]
+pre: [same_room, robot, clock]
+effects:
+  add: [[revealed, clock], [exposed, content]]
+evidence: {object: clock, content: content}
+physical: roboescape.mechanisms.parts.clock（钟面按时刻印出时针、分针，常显）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: readout
+status: faithful
+difficulty: {perception: 3, reasoning: 2, manipulation: 1, exploration: 1}
+knobs: [分钟精度, 干扰钟数]

@@ -1,0 +1,17 @@
+name: remote_switch
+description: 拨动一个房间里的开关或阀门，解锁的是别处（通常是另一个房间）的门或柜
+verb: 拉
+cue: {zh: 远程开关, en: SWITCH}   # what a lockable it opens shows under a type or marked hint
+objects: {switch: fixture, target: lockable}
+pre:
+  all:
+    - [same_room, robot, switch]
+    - [locked, target]
+effects:
+  add: [[open, target]]
+  delete: [[locked, target]]
+physical: roboescape.mechanisms.parts.lever（墙面开关）+ bridge 远程解锁；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: lever
+status: faithful
+difficulty: {perception: 1, reasoning: 2, manipulation: 1, exploration: 2}
+knobs: [开关数量与映射提示]

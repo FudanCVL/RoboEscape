@@ -1,0 +1,14 @@
+name: dial_reveal
+description: 转动刻度盘（偏振片）到某个角度区间，背板上的符号由暗变亮
+verb: 转
+objects: {dial: fixture}
+params: [content]
+pre: [same_room, robot, dial]
+effects:
+  add: [[revealed, dial], [exposed, content]]
+evidence: {object: dial, content: content}
+physical: roboescape.mechanisms.parts.dial（墙面旋钮，转过 80° 显码）
+family: dial
+status: faithful
+difficulty: {perception: 2, reasoning: 1, manipulation: 2, exploration: 1}
+knobs: [角度容差, 刻度是否标注]

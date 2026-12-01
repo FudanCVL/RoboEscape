@@ -1,0 +1,17 @@
+name: plug_power
+description: 把插头插进墙上的插座并插到位，设备通电；拔出后断电
+verb: 放入
+objects: {plug: plug, outlet: fixture}
+pre:
+  all:
+    - [holding, robot, plug]
+    - [same_room, robot, outlet]
+effects:
+  add: [[powered, outlet], [at, plug, outlet]]
+  delete: [[holding, robot, plug]]
+while: [at, plug, outlet]   # pulling the plug out cuts the power
+physical: roboescape.mechanisms.plug.outlet + parts.portable（带插脚的插头）；插到位后由六轴关节的驱动保持，用力可拔出；改写自 RoboWild plug_retention；验收：outputs/20261122-latch-plug/（parts-validate03、oracle04、collision01）
+family: plug
+status: faithful
+difficulty: {perception: 2, reasoning: 1, manipulation: 3, exploration: 1}
+knobs: [插脚与插孔的间隙, 保持力]

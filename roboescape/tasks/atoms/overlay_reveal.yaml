@@ -1,0 +1,18 @@
+name: overlay_reveal
+description: 把透明片或镂空板放到底板定位销上，叠合后露出隐藏的字
+verb: 用
+objects: {sheet: overlay, board: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, sheet]
+    - [same_room, robot, board]
+effects:
+  add: [[revealed, board], [exposed, content]]
+evidence: {object: board, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持透明片贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持透明片靠近读取区即显示预设内容；不检查定位销对齐与转角
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 2}
+knobs: [叠片数量, 是否混入不匹配的片]

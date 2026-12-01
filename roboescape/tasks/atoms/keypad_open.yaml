@@ -1,0 +1,17 @@
+name: keypad_open
+description: 在密码锁上输入密码，打开上锁的门、柜子；密码只能从别处的线索得知（锁本身只核对输入）
+verb: 输入
+cue: {zh: 密码, en: CODE}   # what a lockable it opens shows under a type or marked hint
+objects: {target: lockable}
+params: [code]
+pre:
+  all:
+    - [same_room, robot, target]
+    - [locked, target]
+    - [exposed, code]
+effects:
+  add: [[open, target]]
+  delete: [[locked, target]]
+physical: roboescape.mechanisms.parts.keypad + bridge（按键序列以密码结尾）  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: keypad
+status: faithful

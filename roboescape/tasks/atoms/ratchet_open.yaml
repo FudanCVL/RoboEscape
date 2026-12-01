@@ -1,0 +1,17 @@
+name: ratchet_open
+description: 反复压棘轮手柄，格栅逐档升起，露出下面的物品
+verb: 摇
+objects: {handle: fixture, grate: container}
+pre:
+  all:
+    - [same_room, robot, handle]
+    - [closed, grate]
+effects:
+  add: [[open, grate]]
+  delete: [[closed, grate]]
+physical: roboescape.mechanisms.parts.crank + 被释放的 parts.hinged 柜；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: crank
+status: proxy
+claim: 手柄累计转够圈数即释放柜门；没有棘轮保持与格栅升降
+difficulty: {perception: 1, reasoning: 1, manipulation: 2, exploration: 1}
+knobs: [所需档数]

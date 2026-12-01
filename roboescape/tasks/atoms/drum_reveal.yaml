@@ -1,0 +1,15 @@
+name: drum_reveal
+description: 转动分度转筒，从狭窗逐格读出一串有序字符
+verb: 转
+objects: {drum: fixture}
+params: [content]
+pre: [same_room, robot, drum]
+effects:
+  add: [[revealed, drum], [exposed, content]]
+evidence: {object: drum, content: content}
+physical: roboescape.mechanisms.parts.dial（转筒，转 80° 挡板移开显示字符）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: dial
+status: proxy
+claim: 转筒转过阈值即显示整串字符；不含逐格对位
+difficulty: {perception: 2, reasoning: 2, manipulation: 1, exploration: 1}
+knobs: [档位数, 读出位数]

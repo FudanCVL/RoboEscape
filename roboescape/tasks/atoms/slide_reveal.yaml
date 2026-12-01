@@ -1,0 +1,18 @@
+name: slide_reveal
+description: 按标签选对玻片插进显微镜载物槽，屏幕显出微缩字符
+verb: 用
+objects: {slide: slide, scope: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, slide]
+    - [same_room, robot, scope]
+effects:
+  add: [[revealed, scope], [exposed, content]]
+evidence: {object: scope, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持玻片贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持玻片靠近读取区即显示预设内容；不检查插入与调焦
+difficulty: {perception: 3, reasoning: 1, manipulation: 3, exploration: 1}
+knobs: [玻片数, 槽位容差]

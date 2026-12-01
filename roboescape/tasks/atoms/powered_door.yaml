@@ -1,0 +1,18 @@
+name: powered_door
+description: 设备通电后电动门打开
+verb: 开
+cue: {zh: 供电, en: POWER}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable, device: fixture}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+    - [powered, device]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.hinged + bridge  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: powered
+status: faithful
+difficulty: {perception: 1, reasoning: 1, manipulation: 1, exploration: 1}
+knobs: [门与设备是否同房间]

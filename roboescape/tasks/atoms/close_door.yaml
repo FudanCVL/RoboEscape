@@ -1,0 +1,15 @@
+name: close_door
+description: 按门旁的关门按钮，开着的门合上并重新锁上（气闸、单侧自锁门需要）
+verb: 关门
+objects: {door: lockable}
+pre:
+  all:
+    - [beside_door, robot, door]   # a closer button on either side
+    - [open, door]
+effects:
+  add: [[locked, door]]
+  delete: [[open, door]]
+physical: roboescape.mechanisms.parts.button（门两侧房间各一个关门按钮）+ bridge（按下后门电机合上门并重新上锁）；触发见 bridge.py 触发表
+family: button
+status: faithful
+difficulty: {perception: 1, reasoning: 1, manipulation: 2, exploration: 1}

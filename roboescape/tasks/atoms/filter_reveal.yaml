@@ -1,0 +1,19 @@
+name: filter_reveal
+description: 按线索选对颜色的滤光片插进卡槽，噪点图中显出字
+verb: 用
+objects: {filter: filter, card: fixture}
+params: [hint, content]
+pre:
+  all:
+    - [holding, robot, filter]
+    - [same_room, robot, card]
+    - [exposed, hint]
+effects:
+  add: [[revealed, card], [exposed, content]]
+evidence: {object: card, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持滤光片贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持滤光片靠近读取区即显示预设内容；不检查颜色过滤后的可见内容
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [滤光片数量, 线索是否需要转译]

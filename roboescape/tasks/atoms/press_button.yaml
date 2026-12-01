@@ -1,0 +1,10 @@
+name: press_button
+description: 按下按钮
+verb: 按
+objects: {button: button}
+pre: [same_room, robot, button]
+effects:
+  add: [[pressed, button]]
+physical: roboescape.scenes.build  # 按压 9 mm 且有接触才算输入
+family: button
+status: faithful

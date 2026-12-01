@@ -1,0 +1,18 @@
+name: magnet_unlock
+description: 拿磁铁块贴到门旁的感应区，锁舌缩回
+verb: 用
+cue: {zh: 磁铁, en: MAGNET}   # what a lockable it opens shows under a type or marked hint
+objects: {magnet: magnet, target: lockable}
+pre:
+  all:
+    - [holding, robot, magnet]
+    - [same_room, robot, target]
+    - [locked, target]
+effects:
+  add: [[open, target]]
+  delete: [[locked, target]]
+physical: roboescape.mechanisms.parts.portable（磁铁块）+ hinged 读卡点，bridge 按 KEY_REACH 判定
+family: tag
+status: faithful
+difficulty: {perception: 1, reasoning: 1, manipulation: 1, exploration: 2}
+knobs: [感应区是否标记]

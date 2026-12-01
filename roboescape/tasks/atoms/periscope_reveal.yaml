@@ -1,0 +1,15 @@
+name: periscope_reveal
+description: 把潜望镜调到某高度或角度，看到封闭空间里的字
+verb: 转
+objects: {periscope: fixture}
+params: [content]
+pre: [same_room, robot, periscope]
+effects:
+  add: [[revealed, periscope], [exposed, content]]
+evidence: {object: periscope, content: content}
+physical: roboescape.mechanisms.parts.dial（潜望镜转筒，转 80° 挡板移开显示字符）；触发见 bridge.py 触发表
+family: dial
+status: proxy
+claim: 旋钮转过阈值即显示字符；不涉及反射视线
+difficulty: {perception: 3, reasoning: 1, manipulation: 2, exploration: 2}
+knobs: [有效区间宽度]

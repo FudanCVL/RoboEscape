@@ -1,0 +1,19 @@
+name: interlock_open
+description: 气闸内门：另一扇门关严并锁上后才解锁；另一扇门再被打开时，这扇门重新锁上并合拢
+verb: 开
+cue: {zh: 气闸, en: AIRLOCK}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable, other: lockable}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+    - {not: [open, other]}
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+while: {not: [open, other]}   # the other door opened again relocks this one
+physical: roboescape.mechanisms.parts.hinged + bridge（另一扇门由关门按钮重新上锁、门扇合拢闩上（2° 以内）且机器人在门所在房间时自动解锁）；触发见 bridge.py 触发表。生成器把另一扇门选在相邻门洞且开局敞开（不选出口门），机器人须先按 close_door 的按钮关上它
+family: powered
+status: faithful
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [是否有状态灯提示]

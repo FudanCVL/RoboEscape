@@ -1,0 +1,17 @@
+name: receipt_reveal
+description: 远处的柜子打开后，起点房间的回执牌才显出新信息
+verb: 看
+objects: {board: fixture, trigger: lockable}
+params: [content]
+pre:
+  all:
+    - [same_room, robot, board]
+    - [open, trigger]
+effects:
+  add: [[revealed, board], [exposed, content]]
+evidence: {object: board, content: content}
+physical: roboescape.mechanisms.parts.display（触发柜打开后屏幕亮起）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: powered
+status: faithful
+difficulty: {perception: 1, reasoning: 2, manipulation: 1, exploration: 2}
+knobs: [是否提示回看]

@@ -1,0 +1,19 @@
+name: balance_open
+description: 按线索把配重推到吊臂指定刻度，平衡后吊篮转到本侧
+verb: 推
+objects: {beam: fixture, basket: container}
+params: [hint]
+pre:
+  all:
+    - [same_room, robot, beam]
+    - [closed, basket]
+    - [exposed, hint]
+effects:
+  add: [[open, basket]]
+  delete: [[closed, basket]]
+physical: roboescape.mechanisms.parts.slider（墙面滑轨，配重块推到远端挡块）+ 被释放的 parts.hinged 柜；触发见 bridge.py 触发表
+family: slider
+status: proxy
+claim: 滑块推过行程阈值即释放柜体；不由负载与力臂平衡决定
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [刻度档数, 力臂换算]

@@ -1,0 +1,20 @@
+name: bookcase_door
+description: 按线索扳动机关书，书架整体旋开露出暗门
+verb: 拉
+cue: {zh: 机关书, en: BOOK}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable}
+params: [hint]
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+    - [exposed, hint]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.lever（门旁拉杆控件）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: lever
+status: proxy
+claim: 拉下暗门旁唯一的拉杆即开门；线索不约束操作（没有干扰书）
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 3}
+knobs: [机关的显眼程度, 干扰书数]

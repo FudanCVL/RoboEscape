@@ -1,0 +1,18 @@
+name: stencil_reveal
+description: 把镂空模板挂到墙面定位销上，透过孔洞读出有效字符
+verb: 用
+objects: {stencil: stencil, wall: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, stencil]
+    - [same_room, robot, wall]
+effects:
+  add: [[revealed, wall], [exposed, content]]
+evidence: {object: wall, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持模板贴近读卡区；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: presented
+status: proxy
+claim: 手持模板靠近读取区即显示预设内容；不检查模板位置与转角
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 2}
+knobs: [阵列大小, 干扰墙面数]

@@ -1,0 +1,12 @@
+name: slider_power
+description: 在 T 型槽里挪滑块，让两块导电块接通
+verb: 推
+objects: {track: fixture, device: fixture}
+pre: [same_room, robot, track]
+effects:
+  add: [[powered, device]]
+physical: roboescape.mechanisms.parts.slider（T 型槽滑块推到远端挡块接通设备）；触发见 bridge.py 触发表
+family: slider
+status: faithful
+difficulty: {perception: 2, reasoning: 3, manipulation: 2, exploration: 1}
+knobs: [滑块数]

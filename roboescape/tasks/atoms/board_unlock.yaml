@@ -1,0 +1,20 @@
+name: board_unlock
+description: 拼板上的三个形状凹槽（星形、方形、圆形）各放进形状对应的拼块后，门自动打开
+verb: 开
+cue: {zh: 形状拼板, en: SHAPE BOARD}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable, board: fixture, first: slot, second: slot, third: slot}
+pre:
+  all:
+    - [same_room, robot, board]
+    - [locked, door]
+    - [filled, first]
+    - [filled, second]
+    - [filled, third]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+physical: roboescape.mechanisms.parts.shape_board（台座上的拼板，凹槽按形状留 3 mm 间隙，拼块须转到对应朝向才放得进）+ parts.portable（带抓钮的形状拼块，干扰拼块放不进任何凹槽）；验收：outputs/20261123-shape-board/
+family: slot
+status: faithful
+difficulty: {perception: 2, reasoning: 2, manipulation: 3, exploration: 2}
+knobs: [凹槽间隙, 干扰拼块的数量与形状, 拼块分散的房间和容器]

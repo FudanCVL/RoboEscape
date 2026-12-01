@@ -1,0 +1,14 @@
+name: pass_through
+description: 把物品放进墙上的传物窗（转盘窗、传递箱、托车），送到隔壁房间；机器人自己要绕路去取
+verb: 放入
+objects: {item: any, hatch: fixture}
+params: [to]
+pre:
+  all:
+    - [holding, robot, item]
+    - [same_room, robot, hatch]
+effects:
+  add: [[at, item, to]]
+  delete: [[holding, robot, item]]
+unsupported: 需要穿墙传物机构把物体送到另一房间；生成器也从不以物品所在房间为需求抽取它，关卡中不会出现
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}

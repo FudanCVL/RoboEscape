@@ -1,0 +1,19 @@
+name: shift_open
+description: 先把拨杆挂到线索给出的档位，再摇手柄，平台升起
+verb: 摇
+objects: {lever: fixture, platform: container}
+params: [hint]
+pre:
+  all:
+    - [same_room, robot, lever]
+    - [closed, platform]
+    - [exposed, hint]
+effects:
+  add: [[open, platform]]
+  delete: [[closed, platform]]
+physical: roboescape.mechanisms.parts.lever + 被释放的 parts.hinged 柜；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: lever
+status: proxy
+claim: 拉杆转过阈值即升起平台；没有档位选择，线索不约束操作
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [档位数]

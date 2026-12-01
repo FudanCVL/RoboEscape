@@ -1,0 +1,16 @@
+name: gear_power
+description: 选对齿轮套上空轴，传动接通，设备运转
+verb: 用
+objects: {gear: gear, device: fixture}
+pre:
+  all:
+    - [holding, robot, gear]
+    - [same_room, robot, device]
+effects:
+  add: [[powered, device]]
+physical: roboescape.mechanisms.parts.gearbox + portable（齿轮块），bridge 按齿轮入座判定
+family: slot
+status: proxy
+claim: 齿轮中心落座即通电；不检查啮合与传动
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [候选齿轮数, 轴的导向倒角]

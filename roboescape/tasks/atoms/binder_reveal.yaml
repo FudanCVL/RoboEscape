@@ -1,0 +1,18 @@
+name: binder_reveal
+description: 逐页翻刚性资料册，按页签找到指定页读线索
+verb: 翻
+objects: {binder: fixture}
+params: [hint, content]
+pre:
+  all:
+    - [same_room, robot, binder]
+    - [exposed, hint]
+effects:
+  add: [[revealed, binder], [exposed, content]]
+evidence: {object: binder, content: content}
+physical: roboescape.mechanisms.parts.flip_panel（资料册翻板，翻起后背面印线索）；触发见 bridge.py 触发表
+family: flip
+status: proxy
+claim: 翻开一块硬页即读出线索；不含逐页翻找、按页签选页
+difficulty: {perception: 2, reasoning: 2, manipulation: 2, exploration: 2}
+knobs: [页数, 干扰页]

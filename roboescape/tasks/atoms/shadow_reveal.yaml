@@ -1,0 +1,18 @@
+name: shadow_reveal
+description: 把镂空块放上分度转台，转到正确朝向，幕布上的影子成字
+verb: 用
+objects: {block: block, stage: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, block]
+    - [same_room, robot, stage]
+effects:
+  add: [[revealed, stage], [exposed, content]]
+evidence: {object: stage, content: content}
+physical: roboescape.mechanisms.parts.display(reader) + 手持镂空块贴近读卡区（不做转台定向）；触发见 bridge.py 触发表
+family: presented
+status: proxy
+claim: 手持镂空块靠近读取区即显示预设内容；不检查光源、朝向与投影几何
+difficulty: {perception: 3, reasoning: 1, manipulation: 2, exploration: 2}
+knobs: [转台档位数, 镂空复杂度]

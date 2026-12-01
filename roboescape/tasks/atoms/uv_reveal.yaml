@@ -1,0 +1,16 @@
+name: uv_reveal
+description: 用紫外灯照射纸面，显出隐形墨水写的内容
+verb: 用
+objects: {lamp: lamp, sheet: fixture}
+params: [content]
+pre:
+  all:
+    - [holding, robot, lamp]
+    - [same_room, robot, sheet]
+effects:
+  add: [[revealed, sheet], [exposed, content]]
+evidence: {object: sheet, content: content}
+physical: 墙上纸片、定向灯和 PhysX 遮挡查询；各符号中心均受照时显字，移开即隐
+family: illumination
+status: proxy
+claim: 常亮手电的定向光锥照到纸上全部符号中心且光路无遮挡时显示整串字符；不模拟逐笔荧光和灯的开关

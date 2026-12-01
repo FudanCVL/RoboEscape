@@ -1,0 +1,12 @@
+name: flip_reveal
+description: 翻转镜子或挂板，看到背面写的内容
+verb: 翻
+objects: {plate: fixture}
+params: [content]
+pre: [same_room, robot, plate]
+effects:
+  add: [[revealed, plate], [exposed, content]]
+evidence: {object: plate, content: content}
+physical: roboescape.mechanisms.parts.flip_panel  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: flip
+status: faithful

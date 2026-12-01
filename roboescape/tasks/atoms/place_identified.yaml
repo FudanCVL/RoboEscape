@@ -1,0 +1,15 @@
+name: place_identified
+description: 把经过辨认的那个物品放到指定位置；不知道是哪一个就不能放
+verb: 放入
+objects: {item: any, slot: slot}
+params: [answer]
+pre:
+  all:
+    - [holding, robot, item]
+    - [same_room, robot, slot]
+    - [accepts, slot, item]
+    - [exposed, answer]
+effects:
+  add: [[at, item, slot], [filled, slot]]
+  delete: [[holding, robot, item]]
+unsupported: 物品上没有与 answer 对应的可观察标识，辨认无从做起；同类任一物品又都能经 insert_item 装入同一插槽，辨认要求不成立

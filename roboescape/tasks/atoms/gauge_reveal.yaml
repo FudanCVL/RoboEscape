@@ -1,0 +1,15 @@
+name: gauge_reveal
+description: 拧开正确的阀门，三块压力表指针转到示值，估读出数字
+verb: 转
+objects: {valve: fixture}
+params: [content]
+pre: [same_room, robot, valve]
+effects:
+  add: [[revealed, valve], [exposed, content]]
+evidence: {object: valve, content: content}
+physical: roboescape.mechanisms.parts.dial（阀门，转 80° 挡板移开显示读数）；触发见 bridge.py 触发表，验收见 research/overnight-run.md
+family: dial
+status: proxy
+claim: 阀门转过阈值后显示预设读数；读数不随系统状态变化
+difficulty: {perception: 3, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [干扰阀门数, 表盘刻度密度]

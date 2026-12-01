@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboescape"
+version = "0.1.0"
+description = "Generating verifiable escape rooms for long-horizon robot-use agents"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pillow",
+    "pyyaml",
+    "jsonschema",
+    "mcp>=1.20",
+    "huggingface_hub>=0.30",
+]
+
+[project.optional-dependencies]
+sim = ["isaacsim[all,extscache]==5.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["roboescape*", "agents*", "scripts*"]
+
+[tool.setuptools.package-data]
+roboescape = ["tasks/atoms/*.yaml"]

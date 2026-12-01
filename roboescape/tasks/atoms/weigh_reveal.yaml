@@ -1,0 +1,16 @@
+name: weigh_reveal
+description: 把物品放上秤台称重，读数屏亮出示值
+verb: 用
+objects: {item: any, scale: fixture}
+params: [content]
+pre:
+  all:
+    - [same_room, robot, item]
+    - [same_room, robot, scale]
+    - [accessible, item]
+effects:
+  add: [[revealed, scale], [exposed, content]]
+evidence: {object: scale, content: content}
+physical: roboescape.mechanisms.weigh.scale；弹簧承重平台按位移换算质量，目标物释放并稳定落台后才显示内容；触发见 bridge.py
+family: scale
+status: faithful

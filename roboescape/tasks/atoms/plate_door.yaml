@@ -1,0 +1,19 @@
+name: plate_door
+description: 压力板受压时门保持解锁；要把重物放在板上留着，再去开门
+verb: 开
+cue: {zh: 压力板, en: PRESSURE PLATE}   # what a lockable it opens shows under a type or marked hint
+objects: {door: lockable, plate: slot}
+pre:
+  all:
+    - [same_room, robot, door]
+    - [locked, door]
+    - [filled, plate]
+effects:
+  add: [[open, door]]
+  delete: [[locked, door]]
+while: [filled, plate]   # unloading the plate relocks the door
+physical: roboescape.mechanisms.parts.plate + parts.hinged  # Isaac 模板验收通过：outputs/ops/launch/agent07/parts-validate03/result/verdict.json
+family: plate
+status: faithful
+difficulty: {perception: 1, reasoning: 2, manipulation: 2, exploration: 1}
+knobs: [所需质量, 踏板与门的距离]
