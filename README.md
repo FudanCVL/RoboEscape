@@ -7,7 +7,7 @@ Kaining Ying, Lihong Lin, Haonan Han, Zhiquan Wu, Junyan He, Chen Xin, Guanglu W
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](RoboEscape.pdf)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-RoboEscape-ffd21e)](https://huggingface.co/FudanCVL/RoboEscape)
 
-![RoboEscape](assets/teaser.png)
+![RoboEscape](assets/teaser.gif)
 
 > **TL;DR:** RoboEscape composes reusable mechanisms into multi-room escape rooms, admits a level only after a symbolic solver plans it and a reference controller escapes it in Isaac Sim, and evaluates foundation models that drive a mobile manipulator through low-level robot tools.
 
