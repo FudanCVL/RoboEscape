@@ -99,19 +99,6 @@ OPENAI_API_KEY=... python -m scripts.make_levels --output runs/batch-a --gpus 0 
 
 `runs/batch-a/levels/` then holds the admitted levels, and `summary.json` records where each rejected level stopped.
 
-## Code layout
-
-| Path | Content |
-|---|---|
-| `roboescape/tasks/` | atoms, level schema, symbolic solver, generator, text interface |
-| `roboescape/mechanisms/` | physical mechanism templates and the bridge from physics to symbolic state |
-| `roboescape/scenes/`, `roboescape/realism/` | room layout, staging, materials and props |
-| `roboescape/procedural_room.py`, `roboescape/robots/` | the Isaac Sim world and the mobile Panda |
-| `roboescape/oracles/` | the reference controller |
-| `roboescape/serve.py`, `roboescape/interface.py` | the robot server and its tools |
-| `agents/` | the Codex, Claude Code and Antigravity harnesses and the sandboxed shell |
-| `scripts/` | asset download, level pipeline, evaluation and analysis |
-
 ## License
 
 The code is released under the [Apache License 2.0](LICENSE). The levels and evaluation attempts on Hugging Face are
