@@ -5,6 +5,7 @@ Kaining Ying, Lihong Lin, Haonan Han, Zhiquan Wu, Junyan He, Chen Xin, Guanglu W
 
 [![Project Page](https://img.shields.io/badge/Project-Page-514579?logo=googlechrome&logoColor=white)](https://fudancvl.github.io/robotics/roboescape/)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=adobeacrobatreader&logoColor=white)](RoboEscape.pdf)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-RoboEscape-ffd21e)](https://huggingface.co/FudanCVL/RoboEscape)
 
 ![RoboEscape](assets/teaser.png)
 
@@ -16,7 +17,7 @@ Kaining Ying, Lihong Lin, Haonan Han, Zhiquan Wu, Junyan He, Chen Xin, Guanglu W
 - [ ] The 100 physically verified levels across five difficulty tiers
 - [ ] Level generator, symbolic solver, Isaac Sim scenes and reference controller
 - [ ] Robot tools, agent harnesses and evaluation scripts
-- [ ] Evaluation episodes on Hugging Face
+- [ ] Evaluation episodes on [Hugging Face](https://huggingface.co/FudanCVL/RoboEscape)
 
 ## Citation
 
