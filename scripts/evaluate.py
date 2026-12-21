@@ -31,12 +31,12 @@ POLL_S = 5
 
 
 def play(args, level, repeat, slots):
-    episode = args.output / level / f"{args.model}-r{repeat}"
+    episode = (args.output / level / f"{args.model}-r{repeat}").resolve()
     gpu, port = slots.get()
     try:
         with (args.output / "logs" / f"{level}-{args.model}-r{repeat}.serve.log").open("w") as log:
             serve = subprocess.Popen([args.python, "-m", "roboescape.serve", "--level", str(args.levels.resolve() / f"{level}.yaml"),
-                                      "--output", str(episode.resolve()), "--port", str(port), "--gpu", str(gpu)],
+                                      "--output", str(episode), "--port", str(port), "--gpu", str(gpu)],
                                      stdout=log, stderr=subprocess.STDOUT, cwd=ROOT,
                                      env=dict(os.environ, OMNI_KIT_ACCEPT_EULA="YES", PYTHONPATH=str(ROOT)))
             while "ROBOT_API_READY" not in Path(log.name).read_text():
