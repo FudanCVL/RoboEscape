@@ -111,7 +111,7 @@ def main():
         group = main if {r["tier"] for r in main} == set(TIERS[1:]) else [r for r in mine if r["tier"] == "basic"]
         cells += [f"{statistics.median(r['robot_calls'] for r in group):.0f}",
                   f"{statistics.median(r['shell_calls'] for r in group):.0f}",
-                  f"{statistics.mean(r['output_tokens'] for r in group) / 1000:.0f}K"]
+                  f"{statistics.mean(r['output_tokens'] for r in group) / 1000:.0f}K"] if group else ["--"] * 3
         print(f"| {model} | " + " | ".join(cells) + " |")
 
 
